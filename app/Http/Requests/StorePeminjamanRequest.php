@@ -24,7 +24,7 @@ class StorePeminjamanRequest extends FormRequest
     {
         return [
             'alat_id'=>['required','exists:alats,id'],
-            'nama_peminjam'=>['required','string','max:255'],
+            'user_id'=>['required','exists:users,id'],
             'jumlah_pinjam'=>['required','integer','min:1'],
             'tanggal_pinjam'=>['required','date'],
         ];

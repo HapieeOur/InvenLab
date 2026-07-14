@@ -16,7 +16,7 @@ class PeminjamanResource extends JsonResource
     {
         return [
             'id'=>$this->id,
-            'nama_peminjam'=>$this->nama_peminjam,
+            'user'=>new UserResource($this->whenLoaded('user')),
             'jumlah_pinjam'=>$this->jumlah_pinjam,
             'tanggal_pinjam'=>$this->tanggal_pinjam,
             'tanggal_kembali'=>$this->tanggal_kembali,

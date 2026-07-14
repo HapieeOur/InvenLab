@@ -26,6 +26,10 @@ class User extends Authenticatable
         'role'
     ];
 
+    public function peminjaman(){
+        return $this->belongsTo(peminjaman::class);
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *

@@ -24,7 +24,7 @@ class UpdatePeminjamanRequest extends FormRequest
     {
         return [
             'tanggal_kembali'=>['nullable','date'],
-            'status'=>['sometimes','required','in:dipakai,dikembalikan'],
+            'status'=>['sometimes','required','in:dipinjam,dikembalikan'],
         ];
     }
 }

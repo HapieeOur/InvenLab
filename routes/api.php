@@ -13,7 +13,7 @@ Route::post('/login', [AuthController::class, 'login']);       // Masuk & minta 
 // 2. Endpoint khusus untuk user yang SUDAH LOGIN (Pake Token Sanctum)
 Route::middleware('auth:sanctum')->group(function () {
 
-    Route::post('/logout', [AuthController::class, 'logout']); // Keluar & hapus token aktif
+    Route::post('/logout', [AuthController::class, 'logout']); 
 
     // Kelompok hak akses: ADMIN dan SISWA
     Route::middleware('role:admin,siswa')->group(function () {
@@ -27,8 +27,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('/alats', AlatController::class);         // Kelola Alat (Tambah/Ubah/Hapus)
     });
 
-    // Kelompok hak akses: KHUSUS ADMIN dan PETUGAS
+    Route::middleware('role:admin,petugas,siswa')->group(function () {
+        Route::get('/peminjaman', [PeminjamanController::class,'index']);
+        Route::get('/peminjaman{peminjaman}', [PeminjamanController::class,'show']);
+        
+    });
     Route::middleware('role:admin,petugas')->group(function () {
-        Route::apiResource('/peminjaman', PeminjamanController::class); // Kelola Transaksi Pinjam (CRUD)
+        Route::post('/peminjaman', [PeminjamanController::class,'store']);
+        Route::put('/peminjaman{peminjaman}', [PeminjamanController::class,'update']);
+        Route::delete('/peminjaman{peminjaman}', [PeminjamanController::class,'destroy']);
     });
 });

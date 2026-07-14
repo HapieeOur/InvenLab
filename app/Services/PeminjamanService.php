@@ -31,7 +31,7 @@ class PeminjamanService
         $alat->decrement('jumlah',$data['jumlah_pinjam']);
 
         // 5. Kembalikan data peminjaman sekalian muat info detail alatnya
-        return $peminjaman->load('alat');
+        return $peminjaman->load('alat','user');
     }
 
     // Logika buat transaksi Pengembalian Alat
@@ -56,6 +56,7 @@ class PeminjamanService
         $peminjaman->update($data);
 
         // 4. Balikin data peminjaman terupdate beserta info alatnya
-        return $peminjaman->load('alat');
+        return $peminjaman->load('alat','user');
     }
+    
 }
