@@ -15,13 +15,14 @@ class PeminjamanResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'=>$this->id,
             'user'=>new UserResource($this->whenLoaded('user')),
+            'alat'=>new AlatResource($this->whenLoaded('alat')),
+            'id'=>$this->id,
             'jumlah_pinjam'=>$this->jumlah_pinjam,
             'tanggal_pinjam'=>$this->tanggal_pinjam,
             'tanggal_kembali'=>$this->tanggal_kembali,
             'status'=>$this->status,
-            'alat'=>new AlatResource($this->whenLoaded('alat'))
+
         ];
     }
 }
